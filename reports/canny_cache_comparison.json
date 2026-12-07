@@ -1,0 +1,8 @@
+{
+  "case": "128 pixel winding weak chain, 44 connected pixels, five convergence scans",
+  "previous_cycles": 4207,
+  "new_cycles": 2795,
+  "cycles_reduced_percent": 33.56,
+  "hardware_fps_measured": false,
+  "additional_BRAM_required_by_cache": 0
+}

@@ -1,0 +1,97 @@
+PASS window: 3 frames / 384 pixels / 252 complete 3x3 windows; no cross-frame RAM leakage
+sim/tb_window.sv:33: $finish called at 5370000 (1ps)
+PASS math: 1000 median windows, 1000 randomized signed Sobel/quantized direction samples
+sim/tb_math.sv:64: $finish called at 10110000 (1ps)
+PASS Canny: 128 pixels against independent 8-neighbor flood-fill, 44 connected pixels, 5 passes, 2442 cycles
+PASS Canny double buffer: old image stable while rebuilding; empty second frame published without stale edges
+sim/tb_canny.sv:66: $finish called at 38740000 (1ps)
+PASS Canny lifecycle: mode exit/reentry, truncated-frame restart, per-frame threshold snapshot, stale output invalidation
+sim/tb_canny_lifecycle.sv:60: $finish called at 17130000 (1ps)
+PASS integrated Canny: 12288 NMS pixels and all 2048 output pixels against independent Python RGB/median/Gaussian/Sobel/NMS/flood-fill reference; 103 edges, 21 weak promotions, 2 published passes
+sim/tb_canny_pipeline.sv:50: $finish called at 172840000 (1ps)
+PASS Canny performance: full 640x480 blank ROI, 19202 processing/copy cycles versus 57600 previous released processing/copy cycles; all 307200 output pixels zero; next capture armed at publication
+sim/tb_canny_perf.sv:21: $finish called at 3264180000 (1ps)
+CASE streamed copy: 1 words / 16 pixels / 3 processing-copy cycles
+CASE streamed copy: 2 words / 32 pixels / 4 processing-copy cycles
+CASE streamed copy: 3 words / 48 pixels / 5 processing-copy cycles
+CASE streamed copy: 64 words / 1024 pixels / 66 processing-copy cycles
+PASS canny_copy: 1120 marker pixels across 1/2/3/64-word images; first/last word and lane, continuous read alignment, no early VS publication
+sim/tb_canny_copy.sv:51: $finish called at 41780000 (1ps)
+PASS randomized Canny: 24 frames / 12288 pixels against queue BFS; blank, strong, isolated weak, word/row boundaries, sparse and dense random maps
+sim/tb_canny_random.sv:54: $finish called at 693580000 (1ps)
+PASS sensor I2C: external bus model, retry on all four NACK positions, 0x0103 reset settling, absent sensor never reports done
+sim/tb_sensor_i2c.sv:50: $finish called at 632330000 (1ps)
+PASS controls: bounce, short/long keys, no repeat, frame-boundary commit, 8N1 UART commands, saturation 8..1023
+sim/tb_control.sv:44: $finish called at 299410000 (1ps)
+PASS DDR freeze scheduler: startup before first camera frame and 200 asynchronous-request/frame-event combinations; reader protected from writer
+sim/tb_freeze.sv:36: $finish called at 10070000 (1ps)
+PASS AXI protocol: 3 cases, stalled AW after W, late old-frame responses drained, AR stable through frame flush, new frame starts at byte zero
+sim/tb_axi_protocol.sv:117: $finish called at 5030000 (1ps)
+PASS reset: 35 system edges, three unrelated clocks, two-edge release, asynchronous lock-loss assertion and stopped-camera restart
+sim/tb_reset.sv:39: $finish called at 350000 (1ps)
+PASS DDR startup: calibrated valid/ready gating, 5 accepted read bursts over repeated video frames
+sim/tb_ddr_startup.sv:52: $finish called at 8050000 (1ps)
+CASE shape circle_fill expected=1 actual=1
+CASE shape circle_outline expected=1 actual=1
+CASE shape rect_fill expected=2 actual=2
+CASE shape rect_outline expected=2 actual=2
+CASE shape square_fill expected=3 actual=3
+CASE shape square_outline expected=3 actual=3
+CASE shape triangle_up_fill expected=4 actual=4
+CASE shape triangle_up_outline expected=4 actual=4
+CASE shape triangle_right_fill expected=4 actual=4
+CASE shape triangle_right_outline expected=4 actual=4
+CASE shape triangle_down_fill expected=4 actual=4
+CASE shape triangle_down_outline expected=4 actual=4
+CASE shape triangle_left_fill expected=4 actual=4
+CASE shape triangle_left_outline expected=4 actual=4
+CASE shape right_triangle_0_fill expected=4 actual=4
+CASE shape right_triangle_0_outline expected=4 actual=4
+CASE shape right_triangle_90_fill expected=4 actual=4
+CASE shape right_triangle_90_outline expected=4 actual=4
+CASE shape right_triangle_180_fill expected=4 actual=4
+CASE shape right_triangle_180_outline expected=4 actual=4
+CASE shape right_triangle_270_fill expected=4 actual=4
+CASE shape right_triangle_270_outline expected=4 actual=4
+CASE shape star_fill expected=5 actual=5
+CASE shape star_outline expected=5 actual=5
+CASE shape diamond expected=0 actual=0
+CASE shape pentagon expected=0 actual=0
+CASE shape hexagon expected=0 actual=0
+CASE shape blank expected=0 actual=0
+CASE shape multiple expected=0 actual=0
+CASE shape star_small expected=0 actual=0
+CASE shape star_rotated expected=0 actual=0
+CASE shape trapezoid expected=0 actual=0
+CASE shape open_v expected=0 actual=0
+CASE shape crossed_pentagram expected=0 actual=0
+PASS shape contours: 34 independent geometric fixtures, 72 checks, 107 frames; filled/outlined circle/rectangle/square, 8 triangle orientations, upright regular star, unsupported contours, motion invalidation and reacquisition
+sim\tb_shape.sv:76: $finish called at 83493050000 (1ps)
+PASS shape_labels: UNKNOWN and five class codes render Chinese captions and English HUD without unknown pixels; preview_shape_labels.ppm
+sim/tb_shape_labels.sv:29: $finish called at 307200000 (1ps)
+PASS shape_track: 24 temporal checks; jitter 6 direct box changes -> 0 filtered; confirmation, single miss, expiry, class changes, motion, strobe gating and reset
+sim/tb_shape_track.sv:69: $finish called at 650000 (1ps)
+PASS mode_transition: 24 state checks; 8 frame-aligned weights, no active-frame change, Canny readiness wait, latest request, reset
+sim/tb_mode_transition.sv:40: $finish called at 1760000 (1ps)
+PASS mode_pipeline: 37 full 64x64 frames, 15 endpoint/transition checks; default 8-step RGB/gray fade, live image, Canny wait 1 frame(s), outgoing Canny retained then released
+sim/tb_mode_pipeline.sv:74: $finish called at 2160840000 (1ps)
+CASE shape light rect_fill bg=240 fg=145 expected=2 actual=2
+CASE shape light rect_fill bg=150 fg=60 expected=2 actual=2
+CASE shape light rect_fill bg=100 fg=16 expected=2 actual=2
+CASE shape light circle_fill bg=200 fg=110 expected=1 actual=1
+CASE shape light circle_outline bg=240 fg=40 expected=1 actual=1
+CASE shape light square_fill bg=240 fg=40 expected=3 actual=3
+CASE shape light square_outline bg=180 fg=32 expected=3 actual=3
+CASE shape light triangle_up_fill bg=240 fg=40 expected=4 actual=4
+CASE shape light triangle_left_outline bg=200 fg=40 expected=4 actual=4
+CASE shape light right_triangle_0_fill bg=240 fg=40 expected=4 actual=4
+CASE shape light right_triangle_90_outline bg=200 fg=40 expected=4 actual=4
+CASE shape light star_fill bg=240 fg=40 expected=5 actual=5
+CASE shape light star_outline bg=200 fg=40 expected=5 actual=5
+CASE shape light diamond bg=240 fg=40 expected=0 actual=0
+CASE shape light pentagon bg=240 fg=40 expected=0 actual=0
+CASE shape light blank bg=0 fg=0 expected=0 actual=0
+PASS shape lighting: 16 real RGB/median/Sobel fixture cases; varied light levels, filled/outlined circle/rectangle/square/triangle/star, diamond/pentagon/black rejected; frame-only result updates; threshold/median/source invalidation; no injected edge evidence
+sim/tb_shape_light.sv:72: $finish called at 42869080000 (1ps)
+PASS video: 4 full 1280x720 frames / 1650x750 raster, split/overlay/shape modes, no unknown RGB, red overlay, green RECT box, blue ROI, 1852 Chinese-caption pixels; preview_overlay.ppm and preview_shape.ppm
+sim/tb_video.sv:66: $finish called at 49501040000 (1ps)

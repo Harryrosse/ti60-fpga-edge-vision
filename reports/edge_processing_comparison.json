@@ -1,0 +1,25 @@
+{
+  "baseline_release": "Ti60_Visual_Stable_All_20261026.zip",
+  "baseline_bit_sha256": "E750061AE983885834EBB0E31C3A62BB42B21A493D875287B98952983FAF0632",
+  "baseline_core_sha256": "B631BA63B593AC42D253FA60725F4CAB300346BD22296476B268D8C86C8CB969",
+  "new_core_sha256": "6D0A22405F3F774FF946EB599D35D1B64B299D195E25AC5D1F4B7F2A52CB5201",
+  "benchmarks": [
+    {
+      "case": "640x480 all-background ROI processing and copy only",
+      "before_cycles": 57600,
+      "after_cycles": 19202,
+      "cycles_reduced_percent": 66.66
+    },
+    {
+      "case": "128-pixel winding weak chain, 44 reached, 5 scans",
+      "before_cycles": 2795,
+      "after_cycles": 2442,
+      "cycles_reduced_percent": 12.63
+    }
+  ],
+  "algorithm_thresholds_and_connectivity_unchanged": true,
+  "golden_reference": "independent queue flood fill and real RGB/median/Gaussian/Sobel/NMS pipeline",
+  "extra_frame_buffers": 0,
+  "physical_update_rate_measured": false,
+  "cycle_counts_exclude_capture_and_wait_for_publication": true
+}
